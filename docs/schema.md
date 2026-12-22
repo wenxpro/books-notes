@@ -1,0 +1,79 @@
+# 公共笔记包数据格式 v1（草案）
+
+设计原则：条目结构与阅读器本地笔记/书签完全同构，只多贡献者信息，
+阅读器现有归一化、筛选与渲染逻辑可直接复用，不另造模型。
+
+## 清单 manifest
+
+发布时由构建脚本生成，阅读器按它拉取各书分包：
+
+```json
+{
+  "schemaVersion": 1,
+  "booksCommit": "<books-zh 提交哈希，锚点校验基准>",
+  "generatedAt": "ISO 时间",
+  "books": {
+    "<bookId>": {
+      "annotations": "notes/<bookId>.json.gz",
+      "annotationsCount": 12,
+      "bookmarks": "bookmarks/<bookId>.json.gz",
+      "bookmarksCount": 3
+    }
+  }
+}
+```
+
+## 笔记条目（annotations）
+
+```json
+{
+  "id": "全局唯一 id",
+  "bookId": "hongloumeng",
+  "editionId": "huijiao",
+  "chapter": 1,
+  "paragraph": 24,
+  "start": 257,
+  "end": 261,
+  "exact": "通灵宝玉",
+  "note": "笔记正文（可为空字符串，表示仅划线）",
+  "color": "amber",
+  "createdAt": "ISO 时间",
+  "updatedAt": "ISO 时间",
+  "contributor": { "name": "名字", "url": "可选主页" }
+}
+```
+
+字段与阅读器本地 annotation 一致：`color` 为五色枚举
+`amber / rose / sage / sky / lilac`；跨段整组条目可用 `groupId` 关联（可选）。
+
+## 书签条目（bookmarks）
+
+```json
+{
+  "id": "全局唯一 id",
+  "bookId": "hongloumeng",
+  "editionId": "huijiao",
+  "chapter": 1,
+  "paragraph": 24,
+  "text": "段落摘录（展示用，约前 60 字）",
+  "createdAt": "ISO 时间",
+  "contributor": { "name": "名字", "url": "可选主页" }
+}
+```
+
+## 锚点规则（校验与定位）
+
+1. `exact` 必填且非空；`paragraph[start:end]` 必须等于 `exact`（以清单固定的
+   `books-zh` 提交对齐校验，见 `scripts/validate_pack.py`）。
+2. 书稿更新后阅读器按 `exact` 在章内重定位：命中唯一段落则跟随，
+   命中多处或找不到则不展示该条（不猜测错位）；构建报告统计失效条数。
+3. 同一贡献者的重复条目以 `id` 全局唯一约束，导入时按 id 去重。
+4. 条目不得含个人联系方式等隐私字段的校验由贡献预检与人工审核负责，
+   格式层只拒绝未知字段的敏感键名（如 `phone`、`email` 出现在条目顶层）。
+
+## 阅读器侧语义（建议）
+
+- 公共层默认关闭；开启后我的条目优先显示，位置重叠时公共层只在无自有条目处渲染。
+- 「抄入我的笔记」复制条目到本地并在笔记末尾追加一行出处（如 `（公共笔记 · <contributor>）`)，
+  之后按自有条目编辑/删除。
+- 公共条目不可在本地删除；下架通过向公共仓提删除 PR 完成，阅读器下次同步后消失。

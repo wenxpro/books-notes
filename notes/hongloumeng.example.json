@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "annotations+bookmarks-example",
+  "annotations": [
+    {
+      "bookId": "hongloumeng",
+      "editionId": "huijiao",
+      "chapter": 1,
+      "paragraph": 24,
+      "start": 254,
+      "end": 264,
+      "exact": "镌着“通灵宝玉”四字",
+      "id": "example-hlm-001",
+      "note": "通灵宝玉的来历一笔带过：仙人亲自镌字，宝玉是带着来历出生的，这与后文贾宝玉口含美玉直接呼应。",
+      "color": "sky",
+      "createdAt": "2026-12-22T00:00:00+09:00",
+      "updatedAt": "2026-12-22T00:00:00+09:00",
+      "contributor": {
+        "name": "示例贡献者（example）"
+      }
+    },
+    {
+      "bookId": "hongloumeng",
+      "editionId": "huijiao",
+      "chapter": 1,
+      "paragraph": 3,
+      "start": 68,
+      "end": 81,
+      "exact": "原来就是无材补天，幻形入世",
+      "id": "example-hlm-002",
+      "note": "石头自述身世：本是女娲补天剩下的一块石头。这句是全书的元设定，甄士隐的梦境不过是它的转述。",
+      "color": "amber",
+      "createdAt": "2026-12-22T00:00:00+09:00",
+      "updatedAt": "2026-12-22T00:00:00+09:00",
+      "contributor": {
+        "name": "示例贡献者（example）"
+      }
+    },
+    {
+      "bookId": "hongloumeng",
+      "editionId": "huijiao",
+      "chapter": 1,
+      "paragraph": 24,
+      "start": 257,
+      "end": 261,
+      "exact": "通灵宝玉",
+      "id": "example-hlm-003",
+      "note": "",
+      "color": "rose",
+      "createdAt": "2026-12-22T00:00:00+09:00",
+      "updatedAt": "2026-12-22T00:00:00+09:00",
+      "contributor": {
+        "name": "示例贡献者（example）"
+      }
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "example-hlm-b001",
+      "bookId": "hongloumeng",
+      "editionId": "huijiao",
+      "chapter": 1,
+      "paragraph": 24,
+      "text": "却说甄士隐俱听得明白，但不知所云“蠢物”系何东西。遂不禁上前施礼，笑问道：“二仙师请了。”那僧道也忙答礼相问。士隐因说道",
+      "createdAt": "2026-12-22T00:00:00+09:00",
+      "contributor": {
+        "name": "示例贡献者（example）"
+      }
+    }
+  ]
+}
