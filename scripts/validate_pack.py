@@ -67,6 +67,9 @@ def main(argv):
         text = chapter_paras[p]
         if text[a.get("start", -1):a.get("end", -1)] != a.get("exact"):
             errors.append(f"{label}: 锚点不匹配 paragraph[{a.get('start')}:{a.get('end')}] != exact（按 books-zh 当前索引）")
+        excerpt = a.get("excerpt")
+        if excerpt is not None and (not isinstance(excerpt, str) or not excerpt.strip() or excerpt not in text):
+            errors.append(f"{label}: excerpt 必须是该段原文的子串")
 
     for b in pack.get("bookmarks", []):
         label = b.get("id", "<no-id>")
