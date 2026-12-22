@@ -3,9 +3,14 @@
 设计原则：条目结构与阅读器本地笔记/书签完全同构，只多贡献者信息，
 阅读器现有归一化、筛选与渲染逻辑可直接复用，不另造模型。
 
-## 清单 manifest
+## 源文件与发布包
 
-发布时由构建脚本生成，阅读器按它拉取各书分包：
+- 源文件（人改）：`notes/contrib/<contributorId>/<bookId>.json`，一人一目录互不冲突（规则见 CONTRIBUTING）。
+- 精选清单（维护者改）：`curated.json`（条目 id 清单）。
+- 发布包（脚本生成、勿手改）：`scripts/build_packs.py` 合并生成 `packs/manifest.json` 与每本书的全部包 `<bookId>.json.gz`、精选包 `<bookId>.curated.json.gz`（包内均为 `{annotations, bookmarks}`）。
+- 阅读器只认 `packs/manifest.json` 这一个清单入口，默认订阅精选层。
+
+## 清单 manifest
 
 ```json
 {
@@ -14,10 +19,12 @@
   "generatedAt": "ISO 时间",
   "books": {
     "<bookId>": {
-      "annotations": "notes/<bookId>.json.gz",
+      "annotations": "<bookId>.json.gz",
       "annotationsCount": 12,
-      "bookmarks": "bookmarks/<bookId>.json.gz",
-      "bookmarksCount": 3
+      "bookmarksCount": 3,
+      "curatedAnnotations": "<bookId>.curated.json.gz",
+      "curatedAnnotationsCount": 5,
+      "curatedBookmarksCount": 1
     }
   }
 }
@@ -37,9 +44,10 @@
   "exact": "通灵宝玉",
   "note": "笔记正文（可为空字符串，表示仅划线）",
   "color": "amber",
+  "spoiler": false,
   "createdAt": "ISO 时间",
   "updatedAt": "ISO 时间",
-  "contributor": { "name": "名字", "url": "可选主页" }
+  "contributor": { "id": "账号名小写（与目录名一致）", "name": "名字", "url": "可选主页" }
 }
 ```
 

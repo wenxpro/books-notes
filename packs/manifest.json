@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "booksCommit": "c28f1a5caaf65180a6c992024bf2b77f70ee400f",
+  "generatedAt": "2026-12-22T18:25:04.850357+00:00",
+  "books": {
+    "hongloumeng": {
+      "annotations": "hongloumeng.json.gz",
+      "annotationsCount": 3,
+      "bookmarksCount": 1,
+      "curatedAnnotations": "hongloumeng.curated.json.gz",
+      "curatedAnnotationsCount": 1,
+      "curatedBookmarksCount": 0
+    }
+  }
+}

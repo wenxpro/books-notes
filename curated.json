@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1,
+  "note": "维护者精选清单：条目 id 由 CONTRIBUTING 的晋升标准筛选，任何人可提名、维护者决定。构建时按此生成各书精选包。",
+  "ids": ["example-hlm-001"]
+}

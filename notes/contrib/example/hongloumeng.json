@@ -16,6 +16,7 @@
       "createdAt": "2026-12-22T00:00:00+09:00",
       "updatedAt": "2026-12-22T00:00:00+09:00",
       "contributor": {
+        "id": "example",
         "name": "示例贡献者（example）"
       }
     },
@@ -33,6 +34,7 @@
       "createdAt": "2026-12-22T00:00:00+09:00",
       "updatedAt": "2026-12-22T00:00:00+09:00",
       "contributor": {
+        "id": "example",
         "name": "示例贡献者（example）"
       }
     },
@@ -50,6 +52,7 @@
       "createdAt": "2026-12-22T00:00:00+09:00",
       "updatedAt": "2026-12-22T00:00:00+09:00",
       "contributor": {
+        "id": "example",
         "name": "示例贡献者（example）"
       }
     }
@@ -64,6 +67,7 @@
       "text": "却说甄士隐俱听得明白，但不知所云“蠢物”系何东西。遂不禁上前施礼，笑问道：“二仙师请了。”那僧道也忙答礼相问。士隐因说道",
       "createdAt": "2026-12-22T00:00:00+09:00",
       "contributor": {
+        "id": "example",
         "name": "示例贡献者（example）"
       }
     }
