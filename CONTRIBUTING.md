@@ -7,7 +7,7 @@
 
 ### 1. 身份与目录
 
-- 用你自己的 GitHub/Gitee 账号提 PR，`contributor.id` 必须与你的账号名（小写）一致，`contributor.name` 填常用署名，`url` 可选（主页）。
+- 用你自己的 GitHub/Gitee 账号提 PR，`contributor.id` 必须与你的账号名（小写）一致，`contributor.name` 填常用署名，`url` 可选（主页）。署名随条目公开：每条都必须标清是谁做的（见 schema 署名规则），禁止冒用他人署名，改名时请同步更新自己全部条目的 `name`（`id` 不变）。
 - 一人一个目录：你的文件只能放在 `notes/contrib/<你的账号名>/<bookId>.json`，不要改别人的目录，不要手改 `packs/`（构建产物）和 `curated.json`（精选清单，见第三节）。
 - 一本书一个文件、一个 PR 只做一本书；单个 PR 新增条目不超过 200 条，大批内容拆多个 PR。
 

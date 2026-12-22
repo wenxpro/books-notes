@@ -48,6 +48,14 @@ def main(argv):
     seen_ids = {}
     for src in source_files:
         pack = json.loads(src.read_text(encoding="utf-8"))
+        # 署名完整性：条目 contributor.id 必须与所在目录名一致（防冒名署名）
+        dir_id = src.parent.name
+        for group in ("annotations", "bookmarks"):
+            for e in pack.get(group, []):
+                cid = (e.get("contributor") or {}).get("id")
+                if cid != dir_id:
+                    print(f"署名不一致 {e.get('id')}：contributor.id={cid!r}，目录={dir_id!r}（{src}）")
+                    return 1
         # 单文件校验：构造最小校验调用（复用其错误收集逻辑无法直接复用整段 main，
         # 这里只做合并必需的锚点与重复 id 检查，字段校验由 validate_pack.py 在 CI 单独跑）
         for group in ("annotations", "bookmarks"):
@@ -89,9 +97,16 @@ def main(argv):
             "bookmarks": [b for b in data["bookmarks"] if b["id"] in curated_ids],
         }
         (out_dir / f"{book_id}.json.gz").write_bytes(
-            gzip.compress(json.dumps(data, ensure_ascii=False).encode("utf-8"), compresslevel=9))
+            gzip.compress(json.dumps(data, ensure_ascii=False).encode("utf-8"), compresslevel=9, mtime=0))
         (out_dir / f"{book_id}.curated.json.gz").write_bytes(
-            gzip.compress(json.dumps(curated, ensure_ascii=False).encode("utf-8"), compresslevel=9))
+            gzip.compress(json.dumps(curated, ensure_ascii=False).encode("utf-8"), compresslevel=9, mtime=0))
+        # 署名汇总：每本书的贡献者与条目数（阅读器书页展示用，数据全在包内、本地统计）
+        contrib_summary = {}
+        for group, count_key in (("annotations", "annotations"), ("bookmarks", "bookmarks")):
+            for e in data[group]:
+                c = e.get("contributor") or {}
+                slot = contrib_summary.setdefault(c.get("id", "?"), {"id": c.get("id", "?"), "name": c.get("name", "?"), "annotations": 0, "bookmarks": 0})
+                slot[count_key] += 1
         manifest_books[book_id] = {
             "annotations": f"{book_id}.json.gz",
             "annotationsCount": len(data["annotations"]),
@@ -99,6 +114,7 @@ def main(argv):
             "curatedAnnotations": f"{book_id}.curated.json.gz",
             "curatedAnnotationsCount": len(curated["annotations"]),
             "curatedBookmarksCount": len(curated["bookmarks"]),
+            "contributors": [contrib_summary[k] for k in sorted(contrib_summary)],
         }
         print(f"{book_id}: annotations={len(data['annotations'])} curated={len(curated['annotations'])} bookmarks={len(data['bookmarks'])}")
 

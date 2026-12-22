@@ -27,6 +27,8 @@ def load_index(books_dir: Path):
 
 def check_contributor(entry, label, errors):
     c = entry.get("contributor") or {}
+    if not isinstance(c.get("id"), str) or not c["id"].strip():
+        errors.append(f"{label}: contributor.id 缺失（署名身份必填）")
     if not isinstance(c.get("name"), str) or not c["name"].strip():
         errors.append(f"{label}: contributor.name 缺失")
     for k in entry:
